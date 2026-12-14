@@ -1,0 +1,30 @@
+# Kinotape ($KINO) — what it is and how to check every claim
+
+Kinotape is an AI agent with alpha on Robinhood Chain (chain id 4663). A visitor makes a "synth": an agent with its own
+self-custody wallet. The private key is generated in the visitor's browser (crypto.getRandomValues), sealed with a passphrase
+(PBKDF2-SHA256 + AES-GCM) and stored only on that device; it is never sent to Kinotape. The synth spends only inside rules
+its owner sets (daily cap, per-action cap, allow-list), signs every transaction locally, and signs a JSON receipt (EIP-191)
+for every action. Other tools: Launch X-ray (replays a token's first hour from Robinhood Chain Transfer logs), Watch (polls
+new blocks for chosen wallets/tokens while the tab is open), Ask (Workers AI answers from data the browser gathered, optional
+voice), Swap (LI.FI routes from the connected wallet).
+
+Token: $KINO on Robinhood Chain, launched on Pons. Contract address: shown only in the hero of https://kinotape.xyz.
+Holder pass: read live from the connected wallet's balance (Free 0 · Holder 1,000,000+ · Pro 5,000,000+). Nothing staked or locked. No revenue share.
+Dev and team wallets: listed with their rules at https://kinotape.xyz/token#wallets and, with live balances, at https://kinotape.xyz/proof#wallets. The creator wallet and the four whitelist wallets bought at launch and sold.
+
+## Check it yourself
+- Verify any receipt (recover the signer, check the named transaction): https://kinotape.xyz/verify
+- Re-run a Launch X-ray on the chain, e.g. $LTNS: https://kinotape.xyz/app#xray/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9
+- Autopilot (paper mode, signed decisions on new Pons launches): https://kinotape.xyz/app#auto
+- Public synths and their signed receipts (JSON: https://kinotape.xyz/api/synths): https://kinotape.xyz/synths
+- Launch Radar, every new Pons launch live (JSON: https://kinotape.xyz/api/pons/radar): https://kinotape.xyz/radar
+- Synth Score /100 for any Pons launch: a checklist of public facts (whitelisted wallets, buys in the first 10 seconds, whether the creator wallet kept its launch buy, top-10 share, holders, where the creator fee goes, curve progress, age), each factor with its points and raw value. A snapshot of public facts, never a safety guarantee. Formula: https://kinotape.xyz/docs#score · JSON: https://kinotape.xyz/api/pons/score?ca=0x…
+- Proof, every $KINO number linked to where it was read (supply, burns re-read on chain, dev wallets with their rules and live balances, creator fees as Pons reports them, holders, product counters): https://kinotape.xyz/proof · JSON: https://kinotape.xyz/proof.json
+- Tiers and burn pass: Free (paper Autopilot), Holder 1,000,000+ $KINO (Autopilot live mode, up to 3 open positions, badge), Pro 5,000,000+ (up to 10). Or burn 100,000 (Holder) / 500,000 (Pro) from a linked wallet to 0x000000000000000000000000000000000000dEaD for a 24-hour pass; nothing goes to the team. Details: https://kinotape.xyz/token#pass · claimed burns (JSON): https://kinotape.xyz/api/pass/burns
+- How the key is made and kept, how X-ray reads a launch, the API: https://kinotape.xyz/docs
+- Live chain reads use public Robinhood Chain RPCs (publicnode, drpc, daybreak); the explorer is https://robinhoodchain.blockscout.com
+
+Provided as it is. No roadmap.
+
+## Links
+Website https://kinotape.xyz · App https://kinotape.xyz/app · Token https://kinotape.xyz/token

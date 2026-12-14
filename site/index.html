@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KINOTAPE · read every Pons launch frame by frame · AI agent on Robinhood Chain</title>
+<meta name="description" content="Kinotape is an AI agent with its own wallet on Robinhood Chain. It reads every Pons launch frame by frame, X-rays any CA in seconds, trades only inside rules you sign and leaves a signed receipt for every move.">
+<meta property="og:title" content="KINOTAPE · read every Pons launch frame by frame">
+<meta property="og:description" content="An AI agent with its own wallet on Robinhood Chain. Live Pons board, launch X-ray, your rules, a signed receipt for every move.">
+<meta property="og:url" content="https://kinotape.xyz/">
+<link rel="canonical" href="https://kinotape.xyz/">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040807">
+<link rel="icon" href="/favicon.svg?v=kino1" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png?v=kino1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=kino1">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kinotape">
+<meta property="og:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=619ee7c11f">
+<link rel="stylesheet" href="/assets/css/synth.css?v=d477170f58">
+<script src="/config.js?v=e6b7141e26"></script>
+<script src="/assets/js/redirect.js?v=ad37d2ad32"></script>
+<!-- @/head -->
+
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/kino.css?v=2ffd39abe7">
+<meta name="theme-color" content="#0A0A0B">
+</head>
+<body class="kn">
+<a class="skip" href="#main">Skip to content</a>
+<div class="kn-grid" aria-hidden="true"><i style="--f:0"></i><i style="--f:.236"></i><i style="--f:.382"></i><i style="--f:.5"></i><i style="--f:.618"></i><i style="--f:.786"></i><i style="--f:1"></i></div>
+<div class="kn-grain" aria-hidden="true"></div>
+
+<header class="kn-bar" data-bar aria-label="Site">
+  <nav class="kn-bar__l"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">TG</a><a href="#" data-link="github">GitHub</a></nav>
+  <a class="kn-bar__logo" href="#top" aria-label="Kinotape, back to top">KINOTAPE</a>
+  <nav class="kn-bar__r"><a href="#desk">Desk</a><a href="/radar">Radar</a><a href="/proof">Proof</a><a href="/docs">Docs</a><a class="is-app" href="/app">Open app</a></nav>
+</header>
+
+<main id="main">
+<section class="kn-hero" id="top">
+  <canvas class="kn-sky" data-sky aria-hidden="true"></canvas>
+  <h1 class="kn-word" aria-label="Kinotape"><span class="kn-word__in" data-word aria-hidden="true"><span>K</span><span>I</span><span>N</span><span>O</span><span>T</span><span>A</span><span>P</span><span>E</span></span></h1>
+  <nav class="kn-nav" aria-label="Main">
+    <div class="kn-nav__l"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">TG</a><a href="#" data-link="github">GitHub</a></div>
+    <div class="kn-nav__r"><a href="#desk">Desk</a><a href="#agent">Agent</a><a href="/app#xray">X-ray</a><a href="/radar">Radar</a><a href="/proof">Proof</a><a href="/docs">Docs</a><a class="is-app" href="/app">Open app</a></div>
+  </nav>
+  <div class="kn-center">
+    <form class="kn-ticket" data-xr autocomplete="off" aria-label="X-ray a Pons launch">
+      <div class="kn-ticket__stub" aria-hidden="true">Admit<b>ONE CA</b></div>
+      <input name="ca" placeholder="Paste any Pons CA" spellcheck="false" aria-label="Pons contract address" data-xr-in>
+      <button type="submit">X-ray it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="kn-err" data-xr-err role="status"></p>
+    <p class="kn-try" data-try><span>Fresh on Pons</span><span>reading…</span></p>
+  </div>
+  <div class="kn-foot">
+    <div class="kn-foot__l">
+      <span class="kn-live"><i></i>Robinhood Chain · <span data-live-block>reading block…</span></span>
+      <div class="ca" data-ca data-hero>
+        <div class="ca-soon"><span class="ca-label">CA</span><span class="ca-soon-t">CA coming soon</span></div>
+        <div class="ca-live" hidden><span class="ca-label">CA</span><code class="ca-addr"></code><button class="ca-copy" type="button" aria-label="Copy contract address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>COPY</span></button></div>
+      </div>
+      <a class="kn-make" href="/app#synth">Make your agent<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="kn-blurb">An AI agent with its own wallet on Robinhood Chain. It reads every Pons launch frame by frame, trades only inside rules you sign and leaves a signed receipt for every move.</p>
+  </div>
+  <div class="kn-fibs" aria-hidden="true"><span style="--f:0">0</span><span style="--f:.236">0.236</span><span style="--f:.382">0.382</span><span style="--f:.5">0.5</span><span style="--f:.618">0.618</span><span style="--f:.786">0.786</span><span style="--f:1;margin-left:-34px">1.0</span></div>
+</section>
+
+<div class="kn-strip" aria-label="Live Pons tape"><div class="kn-strip__run" data-tape><span>Pons tape loading…</span></div></div>
+
+<!-- ================================================================ NOW SHOWING (live board) -->
+<section class="kn-show" id="board">
+  <div class="kn-show__top">
+    <div>
+      <h2 class="kn-d kn-show__t" data-rv>Now</h2>
+      <p class="kn-show__lede" data-rv>Every Pons launch, read frame by frame. The newest, the closest to graduation and the most traded, straight from the Pons public API every 15 seconds. Numbers only. No verdict words.</p>
+    </div>
+    <div class="kn-stamps" aria-hidden="true">
+      <svg viewBox="0 0 100 100" class="spin"><defs><path id="kn-c" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs><text font-family="Kino Mono, monospace" font-size="9.6" font-weight="600" letter-spacing="2.4" fill="currentColor"><textPath href="#kn-c">LIVE ON PONS · ROBINHOOD CHAIN · 4663 ·</textPath></text><circle cx="50" cy="50" r="15" fill="currentColor"/><path d="M46 43.5 L57 50 L46 56.5Z" fill="#FF5B1F"/></svg>
+      <svg viewBox="0 0 124 52"><rect x="1.5" y="1.5" width="121" height="49" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5.5" y="5.5" width="113" height="41" fill="none" stroke="currentColor" stroke-width="1"/><text x="62" y="23" text-anchor="middle" font-family="Kino Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="5" fill="currentColor">SIGNED</text><text x="62" y="38" text-anchor="middle" font-family="Kino Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="3.4" fill="currentColor">RECEIPTS</text></svg>
+      <svg viewBox="0 0 136 56"><rect x="2" y="2" width="132" height="52" rx="26" fill="currentColor"/><text x="68" y="29" text-anchor="middle" font-family="Kino Display, Anton, sans-serif" font-size="21" fill="#FF5B1F" letter-spacing=".5">ADMIT ALL</text><text x="68" y="42" text-anchor="middle" font-family="Kino Mono, monospace" font-size="7.4" font-weight="600" letter-spacing="1.8" fill="#FF5B1F">NO INVITE · NO LIST</text></svg>
+    </div>
+  </div>
+  <h2 class="kn-d kn-show__t kn-show__t2" data-rv>Showing</h2>
+
+  <div class="kn-kpis" data-rv>
+    <div class="kn-kpi"><span>New launches, last hour</span><b data-kpi="new">–</b></div>
+    <div class="kn-kpi"><span>Past 50% of the curve</span><b data-kpi="near">–</b></div>
+    <div class="kn-kpi"><span>Volume, newest 40</span><b data-kpi="vol">–</b></div>
+    <div class="kn-kpi"><span>Trades, newest 40</span><b data-kpi="trades">–</b></div>
+  </div>
+
+  <div class="kn-tabs" role="tablist" aria-label="Board">
+    <button type="button" role="tab" aria-selected="true" data-tab="fresh">Fresh launches</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="near">Closest to graduation</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="hot">Trending</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="burst">Breakout</button>
+    <span class="kn-at"><i></i><span data-board-at>connecting</span><button type="button" class="kn-keys" data-tool="keys">? keys</button></span>
+  </div>
+  <div class="kn-frames" data-frames role="tabpanel"><p class="kn-frames__empty">Reading the Pons tape…</p></div>
+
+  <div class="kn-show__end">
+    <p class="kn-show__src">Tap a frame to X-ray it: first-block buyers, curve speed, the move to a pool and holders now, read from Robinhood Chain's own logs.</p>
+    <a class="kn-tk" href="/radar"><small>view</small>Full launch radar<small>all</small></a>
+  </div>
+</section>
+
+<!-- ================================================================ THE DESK -->
+<section class="kn-desk" id="desk">
+  <div class="kn-desk__top">
+    <h2 class="kn-d kn-desk__t" data-rv>The <em>desk.</em></h2>
+    <p class="kn-desk__lede" data-rv>Tools for the people who read the tape. Every number comes from Pons and the Robinhood Chain explorer. Nothing here calls a coin good or bad.</p>
+  </div>
+  <div class="kn-desk__grid">
+    <div class="kn-panel" data-rv><div class="kn-panel__h"><h3 class="kn-d">Box office</h3><span>Pons volume ranking</span></div><ol class="kd-list" data-box><li class="kd-wait">reading…</li></ol></div>
+    <div class="kn-panel" data-rv><div class="kn-panel__h"><h3 class="kn-d">The regulars</h3><span>first minute · last 24 graduated</span></div><ol class="kd-list" data-regs><li class="kd-wait">reading the last graduated launches… (takes a few seconds)</li></ol><p class="kd-src">Wallets that bought in the first minute of two or more recent graduated launches (deployers left out). Early wallets are often bots. Tap one to X-ray it.</p></div>
+  </div>
+  <form class="kn-ticket kn-ticket--w" data-wx autocomplete="off" aria-label="X-ray a wallet">
+    <div class="kn-ticket__stub" aria-hidden="true">Admit<b>ONE WALLET</b></div>
+    <input placeholder="Paste any wallet" spellcheck="false" aria-label="Wallet address" data-wx-in>
+    <button type="submit">X-ray wallet<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <p class="kn-err" data-wx-err role="status"></p>
+  <div data-wx-out></div>
+  <div class="kn-desk__tools">
+    <button type="button" class="kn-tk kn-tk--ember" data-tool="poster">P&amp;L poster</button>
+    <button type="button" class="kn-tk kn-tk--bone" data-tool="watch">★ Watchlist &amp; alerts</button>
+    <button type="button" class="kn-tk" data-tool="keys">Keyboard</button>
+  </div>
+</section>
+
+<!-- ================================================================ CREDITS (the agent) -->
+<section class="kn-cred" id="agent">
+  <h2 class="kn-d kn-cred__t" data-rv>Starring <em>your agent.</em></h2>
+
+  <article class="kn-row" id="wallet" data-rv>
+    <div class="kn-row__role">Starring<span>own wallet</span></div>
+    <h3 class="kn-d kn-row__t">A wallet that holds its own keys.</h3>
+    <div class="kn-row__d">
+      <p>The key is made in your browser, sealed with a passphrase only you know (PBKDF2 + AES-GCM) and never sent to us. Daily cap, per-action cap and an allow-list: every spend is checked first and refused in plain words when it breaks one.</p>
+<pre class="kn-log"><span class="tag">EXAMPLE</span><span class="dim">rules</span>  daily 0.050 ETH · per action 0.010
+› send 0.020 ETH → 0x9f3a…c210
+<span class="no">refused</span> · over the per-action cap
+› send 0.008 ETH → 0x9f3a…c210
+<span class="ok">signed in browser</span> · receipt #12</pre>
+      <a class="kn-row__go" href="/app#synth">Make your agent<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="kn-row" id="xray" data-rv>
+    <div class="kn-row__role">X-ray by<span>the chain itself</span></div>
+    <h3 class="kn-d kn-row__t">Who bought in the first seconds?</h3>
+    <div class="kn-row__d">
+      <p>Paste a CA. Your agent replays the launch from Robinhood Chain's own logs: first-block buyers, curve speed, the move to a pool, holders now.</p>
+      <div class="kn-xs"><div><b>24%</b><span>of supply in the first 2 s</span></div><div><b>187 s</b><span>creation → first pool</span></div><div><b>34</b><span>wallets in before that</span></div><div><b>1,535</b><span>transfers in ~70 min</span></div></div>
+      <p style="opacity:.7;font-size:11px">$LTNS, read on 2 Dec 2026.</p>
+      <a class="kn-row__go" href="/app#xray/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9">Re-run it on the chain<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="kn-row" data-rv>
+    <div class="kn-row__role">Directed by<span>your rules</span></div>
+    <h3 class="kn-d kn-row__t">It trades the curve. Inside your caps.</h3>
+    <div class="kn-row__d">
+      <p>Autopilot watches Launch Radar and opens and closes positions on new Pons launches, only inside the rules you set. Paper mode moves no ETH. Live mode trades from the agent's own wallet.</p>
+      <a class="kn-row__go" href="/app#auto">Open Autopilot<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="kn-row" id="receipts" data-rv>
+    <div class="kn-row__role">Signed by<span>the agent's key</span></div>
+    <h3 class="kn-d kn-row__t">Every move, a receipt.</h3>
+    <div class="kn-row__d">
+      <p>Each send, trade and refusal is a receipt signed by the agent's own key. Anyone can check one on /verify. Nothing to trust, everything to check.</p>
+<pre class="kn-log"><span class="tag">EXAMPLE</span>{ "kind": "send", "eth": "0.008",
+  "synth": <span class="ok">"0x646c…2d51"</span>, "sig": "0x0c5f…491c" }</pre>
+      <a class="kn-row__go" href="/verify#r=eyJ2IjoxLCJzeW50aCI6IjB4NjQ2Y2RDYjdkZEE5ZkQ5ODllMzJmNzdmZDA3MWJFQzcxRmEwMmQ1MSIsImtpbmQiOiJzZW5kIiwiZGF0YSI6eyJldGgiOiIwLjAwOCIsIm5vdGUiOiJFWEFNUExFIHJlY2VpcHQgbWFkZSBmb3IgdGhlIEdpZ2FscGhhIGhvbWUgcGFnZSIsInRvIjoiMHg5ZjNhNkUxYzBiN0QyYTRGNWU4QzkxYjNBMDdkNkUyZjRDODFjMjEwIn0sImF0IjoiMjAyNi0xMi0xM1QwOTo0MTowNy4wMDBaIiwic2lnIjoiMHgwYzVmYzgxMTY3ZGVkMGM2NTBhZjczZjhlZjkwNWZmYWI5YzcwMmU1YjIxNDNhOTFkYTM5NWQ1ODdjZjJiZjk1MjNiOGRhM2RjYjFhZTAyYWQyM2EzNjU3NTJiNDZkZjk0ZTBhNjg1ZjUxOWEyYWE1ZGE5ZmRkYmVlMmQxZWE0OTFjIn0">Verify this receipt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="kn-row" id="voice" data-rv>
+    <div class="kn-row__role">Voice<span>ask · watch</span></div>
+    <h3 class="kn-d kn-row__t">Ask it about the chain.</h3>
+    <div class="kn-row__d">
+<pre class="kn-log"><span class="tag">EXAMPLE</span><span class="dim">you</span>    what did my agent do today?
+<span class="ok">agent</span>  Two sends, one refused by the
+       per-action cap. Receipts #11 and
+       #12 are signed.</pre>
+      <a class="kn-row__go" href="/app#ask">Ask your agent<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="kn-row" data-rv>
+    <div class="kn-row__role">Open by default<span>no login to look</span></div>
+    <h3 class="kn-d kn-row__t">Everything in public.</h3>
+    <div class="kn-row__d kn-links">
+      <a href="/radar"><b>Launch Radar</b><span>every new Pons launch, live</span></a>
+      <a href="/proof"><b>Proof</b><span>wallets, burns, receipts</span></a>
+      <a href="/synths"><b>Agent leaderboard</b><span>public agents and their signed record</span></a>
+      <a href="/docs#api"><b>REST + MCP</b><span>plug it into your own AI</span></a>
+    </div>
+  </article>
+</section>
+
+<!-- ================================================================ $KINO tickets -->
+<section class="kn-tix" id="token">
+  <div class="kn-tix__top">
+    <h2 class="kn-d kn-tix__t" data-rv>Hold <em>$KINO.</em></h2>
+    <p class="kn-tix__lede" data-rv>Your seat is read from the $KINO balance of your linked wallets on Robinhood Chain. Not enough yet? Burn a little from your own wallet for a 24-hour pass: the tokens go to the dead address, nothing goes to the team, and every pass burn is listed on <a href="/proof">/proof</a>.</p>
+  </div>
+  <div class="kn-seats">
+    <div class="kn-seat" data-rv><div class="kn-seat__k"><span>Seat 01</span><span>Row A</span></div><h3>Free</h3><div class="kn-seat__amt">0 $KINO</div><ul><li>15 questions a day</li><li>3 watch slots</li><li>Autopilot in paper mode</li><li>Agent wallet, receipts, X-ray, Radar, swap</li></ul></div>
+    <div class="kn-seat kn-seat--on" data-rv><div class="kn-seat__k"><span>Seat 02</span><span>Row K</span></div><h3>Holder</h3><div class="kn-seat__amt">1,000,000+ $KINO · or burn 100,000 for 24 h</div><ul><li>60 questions a day</li><li>10 watch slots</li><li>Autopilot live mode, up to 3 open positions</li><li>Holder badge on your public agent</li></ul></div>
+    <div class="kn-seat" data-rv><div class="kn-seat__k"><span>Seat 03</span><span>Front row</span></div><h3>Pro</h3><div class="kn-seat__amt">5,000,000+ $KINO · or burn 500,000 for 24 h</div><ul><li>200 questions a day</li><li>25 watch slots</li><li>Autopilot live mode, up to 10 open positions</li><li>Pro badge on your public agent</li></ul></div>
+  </div>
+  <div class="kn-tix__btns"><a class="kn-tk" href="/token#pass">Seats &amp; burn pass</a><a class="kn-tk kn-tk--ember" href="#" data-link="pons">Buy on Pons</a><a class="kn-tk" href="/token#wallets">Every dev wallet</a></div>
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="kn-faq" id="faq">
+  <h2 class="kn-d kn-faq__t" data-rv>Asked <em>first.</em></h2>
+  <div class="kn-faq__list">
+    <details><summary>Can Kinotape touch my agent's funds?</summary><p>No. The key is created and stored in your browser, sealed with your passphrase. We never receive it. If you lose the passphrase and did not export the key, the funds cannot be recovered by anyone, including us.</p></details>
+    <details><summary>Does the AI decide to spend money?</summary><p>Only inside rules you set. Sends are started by you. Autopilot trades only within your per-action and daily caps and your allow-list, and every decision is a signed receipt.</p></details>
+    <details><summary>Where do the board numbers come from?</summary><p>The Pons public API (newest, closest to graduation and trending launches), read through our site every 15 seconds. The X-ray reads the token's transfer logs on Robinhood Chain itself. It shows what happened. It does not label a token good or bad.</p></details>
+    <details><summary>Which wallets work?</summary><p>MetaMask, Rabby, Coinbase Wallet, OKX Wallet, Trust Wallet and other browser wallets. Connecting only shares your address. Nothing is signed when you connect.</p></details>
+    <details><summary>Is there a roadmap?</summary><p>No. Kinotape is what you see here, working today, provided as it is.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="kn-end">
+  <div>
+    <div class="kn-end__logo">Kinotape<small><span>Robinhood Chain</span><span>AI agent</span><span>Pons</span></small></div>
+    <p class="kn-d kn-end__t">Roll <em>camera.</em></p>
+  </div>
+  <div class="kn-end__mid"><span>The sky and the grid are drawn in code.</span><span>Fonts: Anton, IBM Plex Mono (OFL).</span></div>
+  <div class="kn-end__r">
+    <p><strong>Want your agent to read a launch?</strong><br>Paste a CA in the X-ray. It takes seconds.</p>
+    <nav class="kn-end__nav" aria-label="Footer"><a href="/app">App</a><a href="/radar">Radar</a><a href="/proof">Proof</a><a href="/verify">Verify</a><a href="/docs">Docs</a><a href="/token">$KINO</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a></nav>
+    <p data-foot-block>Robinhood Chain · chain id 4663</p>
+    <p style="opacity:.6">© <span data-year>2026</span> Kinotape. Provided as it is.</p>
+  </div>
+</footer>
+
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=710b5735a0" defer></script>
+<!-- @/scripts -->
+
+<script type="module" src="/assets/js/kino-desk.js?v=ab28363143"></script>
+<script type="module" src="/assets/js/kino.js?v=9add32f2b5"></script>
+</body>
+</html>

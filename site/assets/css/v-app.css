@@ -1,0 +1,66 @@
+/* KINOTAPE app shell over app.css: ink header, pixel brand, mono nav with a lime underline, dock on mobile. */
+.bx { --t0: #F2ECDD; --t1: rgba(242,236,221, .86); --t2: #8F897D; --disp: var(--display); --mo: var(--mono); }
+.bx-top { background: rgba(10,10,11, .92) !important; }
+.bx-brand span b { font-family: var(--pix); font-weight: 400; color: var(--sig); }
+.bx-paper { border-radius: 2px !important; }
+.bx-paper i { background: var(--sig) !important; }
+.bx-nav a { font-family: var(--mono); font-size: 12px !important; letter-spacing: .14em; text-transform: uppercase; }
+.bx-nav a.is-on::after { background: var(--sig) !important; height: 2px !important; }
+.bx-dock { background: rgba(10,10,11, .98) !important; }
+.bx-dock a span { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.bx-dock a.is-on svg { color: var(--sig) !important; }
+.bx-main { max-width: 1320px; }
+
+/* #account — holder pass */
+.acc-head { padding: 8px 0 6px; }
+.acc-k { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--sig); margin: 0 0 8px; }
+.acc-t { font-size: clamp(30px, 4vw, 46px); font-weight: 600; letter-spacing: -.04em; margin: 0 0 10px; }
+.acc-sub { color: var(--on-2); max-width: 640px; line-height: 1.65; }
+.acc-card { padding: 18px 20px; display: grid; gap: 10px; }
+.acc-row { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.acc-row span { color: var(--on-3); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.acc-pass { font-family: var(--pix); font-weight: 400; color: var(--sig); font-size: 20px; }
+.acc-note { margin: 0; color: var(--on-2); font-size: 14px; line-height: 1.6; }
+.acc-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.acc-tiers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-2); background: rgba(6,12,10, .82); }
+.acc-tier { padding: 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.acc-tier:last-child { border-right: 0; }
+.acc-tier__n { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--on-3); }
+.acc-tier__n i { color: var(--sig); font-style: normal; }
+.acc-tier b { font-family: var(--pix); font-weight: 400; font-size: 22px; color: var(--cream); }
+.acc-tier small { color: var(--on-3); font-size: 12px; }
+.acc-tier ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--on-2); font-size: 13.5px; }
+.acc-tier.is-on { background: rgba(255,91,31, .06); box-shadow: inset 0 2px 0 var(--sig); }
+.acc-tier.is-on b { color: var(--sig); }
+@media (max-width: 760px) { .acc-tiers { grid-template-columns: 1fr; } .acc-tier { border-right: 0; border-bottom: 1px solid var(--line); } }
+.bx-bg__glow { background: radial-gradient(60% 50% at 85% 0%, rgba(242,197,154, .1), transparent 70%) !important; }
+.bx-bg__grid { opacity: .35 !important; }
+.acc-card > .bx-btn { justify-self: start; }
+
+/* #account — burn pass (Roadmap 3) */
+.acc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.acc-grid .acc-card { min-width: 0; }
+.acc-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.acc-pick label { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; padding: 11px 12px; border: 1px solid var(--line-2, var(--line2)); border-radius: 10px; cursor: pointer; min-width: 0; }
+.acc-pick label.is-on { border-color: var(--sig); background: rgba(255,91,31, .06); }
+.acc-pick label.is-off { opacity: .5; cursor: not-allowed; }
+.acc-pick input { accent-color: var(--sig); margin: 0; }
+.acc-pick b { font-size: 14px; font-weight: 600; color: var(--cream, #F2ECDD); }
+.acc-pick small { flex-basis: 100%; color: var(--on-3, #8F897D); font-size: 12px; padding-left: 22px; overflow-wrap: anywhere; }
+.acc-ok { margin: 0; padding: 10px 12px; border: 1px solid rgba(255,91,31, .35); background: rgba(255,91,31, .06); border-radius: 10px; color: var(--on-1, #F2ECDD); font-size: 14px; line-height: 1.55; }
+.acc-ok a, .acc-fine a, .acc-burns a { color: var(--sig); }
+.acc-fine { margin: 0; color: var(--on-3, #8F897D); font-size: 12.5px; line-height: 1.6; }
+.acc-claim summary { cursor: pointer; color: var(--on-2); font-size: 13.5px; }
+.acc-claim__row { display: flex; gap: 8px; margin-top: 10px; }
+.acc-claim__row .bx-in { flex: 1 1 auto; }
+.acc-burns { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.acc-burns li { display: grid; grid-template-columns: 70px minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--on-2); }
+.acc-burns li b { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--sig); font-weight: 500; }
+.acc-review { display: grid; gap: 6px; margin: 4px 0 12px; }
+.acc-review p { margin: 0; display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; font-size: 13.5px; }
+.acc-review span { color: var(--on-3, #8F897D); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding-top: 2px; }
+.acc-review b { font-weight: 500; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .acc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .acc-pick { grid-template-columns: minmax(0, 1fr); } .acc-burns li { grid-template-columns: 60px minmax(0, 1fr) auto; } .acc-burns li span:nth-of-type(2), .acc-burns li span:nth-of-type(3) { display: none; } }
+.acc-card > * { min-width: 0; }
+.acc-card .bx-btn--block { white-space: normal; height: auto; min-height: 44px; padding-top: 10px; padding-bottom: 10px; line-height: 1.3; text-align: center; }

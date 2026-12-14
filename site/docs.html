@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docs · how Kinotape works</title>
+<meta name="description" content="How an agent's key is made and kept, how rules and receipts work, how Launch X-ray reads a token on Robinhood Chain, what the AI sees, the API and the limits.">
+<meta property="og:title" content="Kinotape docs">
+<meta property="og:description" content="Where the key lives, rules, receipts, Launch X-ray, Watch, Ask, the API.">
+<meta property="og:url" content="https://kinotape.xyz/docs">
+<link rel="canonical" href="https://kinotape.xyz/docs">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040807">
+<link rel="icon" href="/favicon.svg?v=kino1" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png?v=kino1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=kino1">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kinotape">
+<meta property="og:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=619ee7c11f">
+<link rel="stylesheet" href="/assets/css/synth.css?v=d477170f58">
+<script src="/config.js?v=e6b7141e26"></script>
+<script src="/assets/js/redirect.js?v=ad37d2ad32"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/docs.css?v=15d209c5e4">
+<link rel="stylesheet" href="/assets/css/pages.css?v=a4d027eb87">
+</head>
+<body class="sy-page">
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<style>@media (min-width: 1080px) and (max-width: 1299px) { .nav__links { margin-left: 18px !important; } .nav__links a { padding: 0 8px; letter-spacing: .1em; white-space: nowrap; } }</style>
+<header class="nav" id="nav">
+  <nav class="wrap nav__bar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Kinotape home"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">Kino<b>tape</b></span></a>
+    <ul class="nav__links">
+      <li><a href="/#wallet">Agent</a></li>
+      <li><a href="/#xray">X-ray</a></li>
+      <li><a href="/radar">Radar</a></li>
+      <li><a href="/proof">Proof</a></li>
+      <li><a href="/synths">Agents</a></li>
+      <li><a href="/#receipts">Receipts</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/token">$KINO</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="icon-btn nav__social" href="#" data-link="x" aria-label="Kinotape on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="telegram" aria-label="Kinotape on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="github" aria-label="Kinotape source code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a class="btn btn--ember btn--nav" href="/app">Open app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="/">Home</a><a href="/#wallet">Your agent</a><a href="/#xray">Launch X-ray</a><a href="/radar">Launch Radar</a><a href="/proof">Proof</a><a href="/synths">Public agents</a><a href="/#receipts">Receipts</a><a href="/docs">Docs</a><a href="/token">$KINO</a><a href="/app">Open app</a>
+  <div class="menu__social"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="github">GitHub</a><a href="#" data-link="pons">Buy on Pons</a></div>
+</div>
+<!-- @/nav -->
+<main id="main" class="docs">
+  <div class="docs__grid">
+    <aside class="dside" aria-label="Docs sections">
+      <div class="dside__group">Basics</div>
+      <a href="#start">What Kinotape is</a>
+      <a href="#log">Build log</a>
+      <a href="#keys">Where the key lives</a>
+      <a href="#rules">Rules</a>
+      <a href="#receipts">Receipts</a>
+      <div class="dside__group">Tools</div>
+      <a href="#xray">Launch X-ray</a>
+      <a href="#score">Alpha Score</a>
+      <a href="#watch">Watch</a>
+      <a href="#ask">Ask your agent</a>
+      <a href="#swap">Swap</a>
+      <div class="dside__group">More</div>
+      <a href="#pass">Holder pass</a>
+      <a href="#proof">Proof</a>
+      <a href="#api">API</a>
+      <a href="#safety">Stay safe</a>
+      <a href="#credits">Credits</a>
+    </aside>
+
+    <article class="art" id="art">
+      <details class="dmenu">
+        <summary>Docs sections</summary>
+        <nav aria-label="Docs sections (mobile)">
+          <a href="#start">What Kinotape is</a><a href="#log">Build log</a><a href="#keys">Where the key lives</a><a href="#rules">Rules</a><a href="#receipts">Receipts</a><a href="#xray">Launch X-ray</a><a href="#score">Alpha Score</a><a href="#watch">Watch</a><a href="#ask">Ask</a><a href="#swap">Swap</a><a href="#pass">Holder pass</a><a href="#proof">Proof</a><a href="#api">API</a><a href="#safety">Stay safe</a><a href="#credits">Credits</a>
+        </nav>
+      </details>
+
+      <span class="art__kicker">Docs</span>
+      <h1>How <em class="pix">an agent</em> works</h1>
+      <p class="art__lead">An agent is an AI agent with its own wallet on Robinhood Chain (chain id 4663). This page explains exactly where its key lives, what it can and cannot do, and how to check everything it says.</p>
+
+      <section id="start">
+        <h2>What Kinotape is</h2>
+        <p>Kinotape gives every visitor an <b>agent</b>: a self-custody wallet created in the browser, a set of spending rules, a signed log of everything it does, and tools that read Robinhood Chain for you. The AI part answers questions from the data your browser gathered. It never holds your key and never starts a payment by itself.</p>
+        <p>Everything here works today. Kinotape is provided as it is; there is no roadmap.</p>
+      </section>
+
+      <section id="log">
+        <h2>Build log</h2>
+        <p>What has shipped, with dates (UTC). Every line is live and can be checked on this site or in the public source.</p>
+        <ul class="blog">
+          <li><b>3 Dec 2026</b> · Agent wallet: key made and sealed in the browser (PBKDF2-SHA256 600k + AES-256-GCM), fund, send, withdraw all, export, delete, sealed backup.</li>
+          <li><b>3 Dec 2026</b> · Rules: daily cap, per-action cap and allow-list, checked before every spend.</li>
+          <li><b>3 Dec 2026</b> · Receipts signed with EIP-191 and <a href="/verify">/verify</a>, which also checks the transaction a receipt names.</li>
+          <li><b>3 Dec 2026</b> · Launch X-ray for any Robinhood Chain token, from the chain's own Transfer logs.</li>
+          <li><b>3 Dec 2026</b> · Watch (new blocks every 30 seconds), Ask with tools and voice, Swap through LI.FI, the holder pass.</li>
+          <li><b>3 Dec 2026</b> · REST API and a read-only MCP server (balance, tx, token, plans, stats).</li>
+          <li><b>4 Dec 2026</b> · <a href="/radar">Launch Radar</a>: every new Pons launch on Robinhood Chain, live every 15 seconds, with market cap, curve progress, whitelisted wallets, creator tax and where the creator fee goes. One click to X-ray any of them.</li>
+          <li><b>4 Dec 2026</b> · <code>/xray 0x…</code> in the Telegram group: the bot reads any token's launch (whitelisted wallets, creator tax, where the creator fee goes, curve, holders, top-10 and creator share).</li>
+          <li><b>4 Dec 2026</b> · <a href="/synths">Public agents</a>: an agent can publish the receipts its key signed to a public profile and the leaderboard; every signature is re-checked in the visitor's browser, and a signed request removes it.</li>
+          <li><b>4 Dec 2026</b> · <a href="/app#auto">Autopilot</a> (paper mode): your agent watches Launch Radar and opens and closes paper positions on new Pons launches, only inside the rules you set (age, whitelist, tax, curve, market cap, take profit, stop loss, time limit). The rules and every buy and sell are receipts signed by the agent. No ETH moves in paper mode.</li>
+          <li><b>4 Dec 2026</b> · Autopilot live mode: the agent buys on the coin's own Pons curve (<code>buy</code>, quoted first with <code>eth_call</code>, sent with your slippage floor) and sells the same way (<code>approve</code> + <code>sell</code>), from its own ETH and inside its own rules (per action, 24 h, allow-list). A clear warning before it starts; every buy and sell is a signed receipt with its transaction. Coins that migrate off the curve are left for you to sell on Pons.</li>
+          <li><b>4 Dec 2026</b> · <a href="/proof">/proof</a> and <a href="/proof.json">/proof.json</a>: every $KINO number (supply, burns re-read on chain, dev wallets with their rules and live balances, creator fees as Pons reports them, holders, product counters), each linked to the explorer or API it was read from.</li>
+          <li><b>4 Dec 2026</b> · <a href="#score">Alpha Score</a> /100 for every Pons launch: a published checklist of public facts, shown on <a href="/radar">Launch Radar</a> and in the bot's <code>/xray</code> reply.</li>
+          <li><b>4 Dec 2026</b> · Hold to unlock: Autopilot live mode needs the Holder tier (up to 3 open live positions, Pro up to 10) while paper mode stays free, and a public agent linked to its owner's account shows a Holder or Pro badge computed by the engine.</li>
+          <li><b>4 Dec 2026</b> · <a href="/token#pass">Burn pass</a>: burn 100,000 $KINO (Holder) or 500,000 (Pro) from a linked wallet to 0x…dEaD and claim the transaction; the engine checks it on Robinhood Chain and opens that tier for 24 hours. Nothing goes to the team, and every claimed burn is listed on <a href="/proof">/proof</a>.</li>
+        </ul>
+        <p>Kinotape is provided as it is: this log lists what exists, not what might come.</p>
+      </section>
+
+      <section id="keys">
+        <h2>Where the key lives</h2>
+        <ul>
+          <li><b>Made here.</b> The private key comes from <code>crypto.getRandomValues</code> in your browser and is checked against the secp256k1 curve order.</li>
+          <li><b>Sealed with your passphrase.</b> WebCrypto PBKDF2-SHA256 with 600,000 rounds turns your passphrase into an AES-256-GCM key (random salt and IV; the agent's address is bound to the ciphertext). Only the sealed blob is stored, in this browser's local storage.</li>
+          <li><b>Never sent.</b> Neither the key nor the passphrase is sent to Kinotape or anyone else. Transactions are signed in the page and only the signed transaction goes to a public Robinhood Chain node.</li>
+          <li><b>Unlocked only while you use it.</b> Unlocking keeps the key in memory until you lock it, reload the page, or leave it 15 minutes without activity. Back it up as a sealed file or export the key.</li>
+          <li><b>Yours to take.</b> Export the key after typing the passphrase again, or delete the agent from this device. Lose both the passphrase and the export and the funds cannot be recovered by anyone.</li>
+        </ul>
+      </section>
+
+      <section id="rules">
+        <h2>Rules</h2>
+        <p>Rules are stored with the sealed key and checked before every spend:</p>
+        <ul>
+          <li><b>Daily cap</b>: the most ETH the agent may send in any 24 hours (counted from its own log on this device).</li>
+          <li><b>Per-action cap</b>: the most ETH in one send.</li>
+          <li><b>Allow-list</b>: when switched on, the agent sends only to the addresses on it.</li>
+        </ul>
+        <p>A send that breaks a rule is refused with the reason in plain words. Withdrawing everything to the owner (the wallet connected when the agent was made) is always allowed.</p>
+      </section>
+
+      <section id="receipts">
+        <h2>Receipts</h2>
+        <p>Every action (funds arriving, a send, a withdrawal, a rule change, an X-ray signed with the agent) produces a receipt:</p>
+        <pre><code>{"at":"2026-12-03T09:41:07.000Z","data":{…},"kind":"send","agent":"0x…","v":1}</code></pre>
+        <p>The text that is signed is the canonical JSON of <code>{v, agent, kind, data, at}</code>: keys sorted, no spaces. It is signed with the agent's key as an EIP-191 <code>personal_sign</code> message. To check one yourself with any Ethereum library:</p>
+        <pre><code>import { recoverMessageAddress } from 'viem';
+const signer = await recoverMessageAddress({ message: canonicalJson, signature });
+signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that agent</code></pre>
+        <p>Or paste it on <a href="/verify">/verify</a>, which also checks any transaction the receipt names against Robinhood Chain.</p>
+      </section>
+
+      <section id="xray">
+        <h2>Launch X-ray</h2>
+        <p>X-ray replays a token's start straight from Robinhood Chain:</p>
+        <ul>
+          <li>name, symbol, decimals and supply from the token contract;</li>
+          <li>the creation block, found by checking at which block the contract code first exists;</li>
+          <li>Transfer logs from creation onward, read in windows of 2,000 blocks from public RPC nodes (about the first hour by default; "Scan deeper" reads more);</li>
+          <li>the mint receiver (usually the launch curve), who bought in the first seconds and what share of supply that was, the first transfer to a pool and the time it took, the number of buyers before it, and the top holders over the scanned range.</li>
+        </ul>
+        <p>Every number links to the explorer. X-ray reports what happened; it does not call a token good or bad.</p>
+      </section>
+
+      <section id="score">
+        <h2>Alpha Score</h2>
+        <p>Every launch on <a href="/radar">Launch Radar</a>, every <code>/xray</code> reply of the Telegram bot and every radar channel post carries a Alpha Score out of 100. It is a checklist of public facts, read when you ask: the Pons launch API, the coin's first trades on Pons, balances on Robinhood Chain and the explorer's holder list. Each factor is shown with its points and the raw value it was scored on, so you can check every point. It is a snapshot of public facts, never a safety guarantee: it cannot see who is behind a wallet, what happens next, or anything off chain.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Factor</th><th>Read from</th><th>Points</th></tr></thead>
+          <tbody>
+            <tr><td>Whitelisted wallets at launch</td><td>Pons <code>whitelisted</code>: wallets the creator allowed to buy inside the launch</td><td>0 → 15 · 1–2 → 8 · 3 or more → 0</td></tr>
+            <tr><td>Bought in the first 10 seconds</td><td>Pons trades: tokens bought at most 10 s after the launch, as a share of the 1,000,000,000 minted, and by how many wallets</td><td>≤ 2% → 15 · ≤ 5% → 10 · ≤ 10% → 5 · more → 0</td></tr>
+            <tr><td>Creator wallet kept its launch buy</td><td>what the creator wallet bought in those 10 s (Pons trades) against its <code>balanceOf</code> now (Robinhood Chain)</td><td>no launch buy → 15 · still holds ≥ 90% of it → 15 · ≥ 50% → 8 · less (sold or moved) → 0</td></tr>
+            <tr><td>Top 10 holders' share</td><td>explorer holder list, as a share of <code>totalSupply()</code>; the Pons curve, 0x0, 0x…dEaD and contracts such as the pool or a lock are left out (EIP-7702 wallets count as wallets)</td><td>≤ 20% → 15 · ≤ 35% → 10 · ≤ 50% → 5 · more → 0 · with fewer than 10 holders, at most 5</td></tr>
+            <tr><td>Holders</td><td>explorer holder count</td><td>≥ 100 → 10 · ≥ 50 → 7 · ≥ 20 → 4 · ≥ 10 → 2 · fewer → 0</td></tr>
+            <tr><td>Where the creator fee goes</td><td>Pons <code>fees.recipient</code>, buyback and <code>creatorTaxBps</code></td><td>to holders, buyback on, or no creator tax → 10 · to the creator at ≤ 1% → 5 · to the creator above 1% → 0</td></tr>
+            <tr><td>Curve progress</td><td>Pons <code>progress</code> and stage</td><td>migrated from the curve to the pool → 10 · ≥ 50% → 7 · ≥ 20% → 5 · ≥ 5% → 3 · above 0 → 1 · launched straight into a pool (no curve) → 0</td></tr>
+            <tr><td>Age, still trading</td><td>Pons <code>createdAt</code> and <code>lastTradeAt</code></td><td>≥ 24 h → 10 · ≥ 6 h → 7 · ≥ 1 h → 4 · ≥ 15 min → 2 · younger → 0 · no trade in the last 24 h → 0</td></tr>
+          </tbody>
+        </table></div>
+        <p>A fact that cannot be read at that moment scores 0 and the score is marked partial, with the missing facts named. Scores are kept for 2 minutes (10 minutes for launches older than a day). The same formula scores our own $KINO on <a href="/proof#score">/proof</a>. JSON for up to 6 coins: <code>GET /api/pons/score?ca=0x…,0x…</code>; the source is <code>synthScore</code> in the site's <code>_worker.js</code> on <a href="#" data-link="github">GitHub</a>.</p>
+      </section>
+
+      <section id="watch">
+        <h2>Watch</h2>
+        <p>Add wallets or tokens to watch. While the tab is open, your agent reads the new blocks every 30 seconds and shows ETH balance changes and token transfers in and out, with an optional voice line or browser notification. Nothing runs when the tab is closed. The list is stored in this browser only.</p>
+      </section>
+
+      <section id="ask">
+        <h2>Ask your agent</h2>
+        <p>Questions go to an AI model on Cloudflare Workers AI together with the data your browser gathered (your agent's state, the connected wallet, the last X-ray, the Watch feed). The model is told to answer only from that data. When it needs more, it asks for one tool (X-ray, a balance, a transaction), the page runs it on Robinhood Chain and shows which one was used. Answers can be read out loud.</p>
+        <p>Limits per day (reset at 00:00 UTC): Free 15, Holder 60, Pro 200 questions. Voice uses a shared daily budget; when it runs out, your browser’s own voice reads the answer.</p>
+      </section>
+
+      <section id="swap">
+        <h2>Swap</h2>
+        <p>Swaps run from your connected wallet using LI.FI routes on Robinhood Chain. You see the route, the amount out and the fees before your wallet asks you to confirm.</p>
+      </section>
+
+      <section id="pass">
+        <h2>Holder pass</h2>
+        <p>Your tier is the higher of two things: your $KINO balance summed over every wallet linked to your Kinotape account (read with <code>balanceOf</code> on Robinhood Chain, refreshed every 10 minutes), or a burn pass in force. Before you sign in, the app reads only the wallet you connected. Nothing is staked or locked, and holding pays nothing out.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th></th><th>Free</th><th>Holder</th><th>Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Held</td><td>0</td><td>1,000,000+</td><td>5,000,000+</td></tr>
+            <tr><td>Or burn (24 h pass)</td><td>–</td><td>100,000</td><td>500,000</td></tr>
+            <tr><td>Questions a day</td><td>15</td><td>60</td><td>200</td></tr>
+            <tr><td>Watch slots</td><td>3</td><td>10</td><td>25</td></tr>
+            <tr><td>Autopilot</td><td>paper mode</td><td>live mode, up to 3 open positions</td><td>live mode, up to 10 open positions</td></tr>
+            <tr><td>Public agent badge</td><td>–</td><td>Holder</td><td>Pro</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Burn pass.</b> Burn $KINO from a wallet linked to your account with a plain token transfer to <code>0x000000000000000000000000000000000000dEaD</code> (the app's Holder pass tab builds it for your wallet or your agent), then claim the transaction. The engine reads the receipt on Robinhood Chain and accepts it only if the transaction succeeded, it is a $KINO <code>Transfer</code> to the dead address from a wallet linked to your account (a burn with the token's own <code>burn()</code>, a transfer to the zero address, counts too), the amount reaches the price, the block is at most 1 hour old, and the hash never claimed a pass before (each burn counts once). The pass lasts 24 hours; burning again adds 24 hours after the current one ends. The dead address has no key: nothing reaches the team. Prices are <code>passHolderBurn</code> and <code>passProBurn</code> in <a href="/config.js?v=e6b7141e26">config.js</a>.</p>
+        <p><b>Where each limit is checked.</b> Questions: by the engine, per account and day. Watch slots and Autopilot live mode: in the app, which asks the engine for your tier (<code>GET /api/me</code>); your agent signs its trades in your browser, so nothing on-chain stops a changed copy of the page. If your tier drops while Autopilot runs live, it opens no new positions and still closes the ones it opened. Badge: the engine shows Holder or Pro on a public agent only when the agent's own address is linked to an account that qualifies (the agent signs the link with its key); the profile itself cannot claim it.</p>
+        <p><b>API.</b> <code>POST /api/pass/claim {tx}</code> (signed in) claims a burn. <code>GET /api/pass/burns</code> lists every claimed burn, newest first, with its transaction. <code>GET /api/plans</code> has the tiers and prices. See <a href="/token#pass">/token</a>.</p>
+      </section>
+
+      <section id="proof">
+        <h2>Proof</h2>
+        <p><a href="/proof">/proof</a> shows the numbers behind $KINO, each linked to the explorer or the API it was read from. <a href="/proof.json">/proof.json</a> is the same data as JSON, edge-cached for 60 seconds.</p>
+        <ul>
+          <li><b>Supply</b>: 1,000,000,000 minted once, in the launch transaction, to the Pons curve. <code>totalSupply()</code>, <code>balanceOf(0x…dEaD)</code> and <code>balanceOf(0x0)</code> are read live with <code>eth_call</code>. Burned = (minted − <code>totalSupply()</code>) + both balances: the token's <code>burn()</code> lowers the supply, a send to 0x…dEaD does not.</li>
+          <li><b>Burns</b>: the creator burns listed in <code>config.js</code>, each re-read on Robinhood Chain (receipt status and the token <code>Transfer</code> to 0x0 or 0x…dEaD with its amount), and every pass burn the engine recorded (<code>GET /api/pass/burns</code>), re-read the same way. With none recorded, the page says so.</li>
+          <li><b>Our wallets</b>: every dev and team wallet from <code>config.js</code>, its rule word for word and its live <code>balanceOf</code>. The creator wallet and the four whitelist wallets bought at launch and sold.</li>
+          <li><b>Creator fees</b>: what the Pons launch API reports, field by field: creator tax, fee recipient and wallet, distributor, payouts, and creator earnings from its <code>creator-earnings</code> view.</li>
+          <li><b>Holders</b>: the explorer's holder and transfer counts, and the top 10 holders' share (same exclusions as the Alpha Score).</li>
+          <li><b>Product counters</b>: <code>GET /api/stats</code> and the public agent totals of <code>GET /api/agents</code>.</li>
+        </ul>
+        <p>The page says which numbers are read live and which come from <code>config.js</code>, and when it last read them (UTC).</p>
+      </section>
+
+      <section id="api">
+        <h2>API</h2>
+        <p>The engine answers under <code>https://kinotape.xyz/api</code>:</p>
+        <ul>
+          <li><code>GET /api/health</code>: is the engine up.</li>
+          <li><code>GET /api/auth/nonce</code>, <code>POST /api/auth/verify</code>: sign in with a wallet signature (no transaction).</li>
+          <li><code>GET /api/me</code>: your tier and today's usage.</li>
+          <li><code>POST /api/ask</code>: ask with <code>{ question, context }</code>.</li>
+          <li><code>POST /api/tts</code>: read a short text out loud (audio/mpeg).</li>
+          <li><code>GET /api/stats</code>: public counters.</li>
+          <li><code>GET /api/tier/&lt;address&gt;</code>: the holder pass of any address.</li>
+        </ul>
+        <p><b>MCP.</b> <code>https://kinotape.xyz/mcp</code> is a read-only MCP server (Streamable HTTP) with five tools: <code>balance</code>, <code>tx</code>, <code>token</code>, <code>plans</code> and <code>stats</code>. Add it to any MCP client as a remote server.</p>
+      </section>
+
+      <section id="safety">
+        <h2>Stay safe</h2>
+        <ul>
+          <li>Kinotape never asks for your wallet's seed phrase or private key. Only your agent's own key exists here, and only in your browser.</li>
+          <li>Keep only working amounts in an agent. Export its key and keep it offline.</li>
+          <li>The contract address is published only in the hero of kinotape.xyz.</li>
+        </ul>
+      </section>
+
+      <section id="credits">
+        <h2>Credits</h2>
+        <p data-model-credit>Head scan in the hero: "Lee Perry-Smith" by Infinite Realities, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, via the three.js examples. Fonts: Geist and Geist Mono (OFL), Departure Mono by Helena Zhang (OFL). 3D: three.js (MIT). Animation: GSAP.</p>
+      </section>
+    </article>
+  </div>
+</main>
+<!-- @footer -->
+<footer class="footer sy-foot">
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">Kino<b>tape</b></span></a>
+        <p>An agent with alpha on Robinhood Chain: its own wallet, born and kept in your browser, rules you set, a signed receipt for everything it does.</p>
+        <span class="footer__status"><span class="dot-live"></span><span data-foot-block>Reading Robinhood Chain</span></span>
+      </div>
+      <div class="footer__col"><h3>Agent</h3><a href="/app#synth">Make your agent</a><a href="/app#xray">Launch X-ray</a><a href="/radar">Launch Radar</a><a href="/proof">Proof</a><a href="/synths">Public agents</a><a href="/app#watch">Watch</a><a href="/app#ask">Ask your agent</a><a href="/app#swap">Swap</a><a href="/verify">Verify a receipt</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#log">Build log</a><a href="/docs#keys">Where the key lives</a><a href="/docs#receipts">Receipts</a><a href="/docs#xray">How X-ray reads a launch</a><a href="/docs#api">API</a><a href="/token">$KINO</a><a href="#" data-link="github">Source code</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">kinotape.xyz</a><a href="/stats">Live stats</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="github">GitHub</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Kinotape · provided as it is</span><span>Robinhood Chain · chain id 4663 · times in UTC</span></div>
+    <p class="footer__credit">Sky, grain and film strip are drawn in code. Fonts: Anton, Bricolage Grotesque, Instrument Serif, Geist (OFL).</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">KINOTAPE</div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=710b5735a0" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/docs.js?v=c518a9fbcd" defer></script>
+</body>
+</html>

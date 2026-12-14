@@ -1,0 +1,60 @@
+/* KINOTAPE skins: clean dark ground with one soft spotlight, Geist everywhere (sentences + headlines), Geist Mono for numbers,
+   two-tone headlines, one accent. html[data-skin] = onyx (silver + white) | midnight (navy + electric blue) | aurum (black + gold). */
+:root, html[data-skin="onyx"] {
+  --bg: #0A0A0B; --bg-rgb: 10, 10, 11; --panel-rgb: 20, 20, 22; --panel2-rgb: 26, 26, 29; --line-rgb: 255, 255, 255; --txt-rgb: 245, 245, 247;
+  --acc: #FFFFFF; --acc-rgb: 255, 255, 255; --acc-ink: #0A0A0B; --acc2: #32D74B; --acc2-rgb: 50, 215, 75; --em: #86868B;
+  --hero-metal: #E9EBEF; --hero-accent: #FFFFFF; --spot: rgba(255, 255, 255, .07);
+}
+html[data-skin="midnight"] {
+  --bg: #060913; --bg-rgb: 6, 9, 19; --panel-rgb: 13, 18, 34; --panel2-rgb: 17, 23, 43; --line-rgb: 150, 170, 255; --txt-rgb: 238, 242, 255;
+  --acc: #5B8CFF; --acc-rgb: 91, 140, 255; --acc-ink: #FFFFFF; --acc2: #4ADE80; --acc2-rgb: 74, 222, 128; --em: #7D9CFF;
+  --hero-metal: #DCE4FF; --hero-accent: #5B8CFF; --spot: rgba(91, 140, 255, .12);
+}
+html[data-skin="aurum"] {
+  --bg: #0B0A08; --bg-rgb: 11, 10, 8; --panel-rgb: 22, 20, 16; --panel2-rgb: 28, 25, 20; --line-rgb: 255, 232, 190; --txt-rgb: 246, 241, 231;
+  --acc: #E8B54A; --acc-rgb: 232, 181, 74; --acc-ink: #0B0A08; --acc2: #7BD88F; --acc2-rgb: 123, 216, 143; --em: #E8B54A;
+  --hero-metal: #E8B54A; --hero-accent: #FFB547; --spot: rgba(232, 181, 74, .1);
+}
+:root {
+  --gx-bg: var(--bg); --gx-mint: var(--acc2); --gx-mint-2: var(--acc2); --gx-gold: var(--em); --gx-gold-2: var(--em);
+  --gx-txt: rgb(var(--txt-rgb)); --gx-txt-2: rgba(var(--txt-rgb), .66); --gx-mut: rgba(var(--txt-rgb), .46);
+  --gx-panel: rgba(var(--panel-rgb), .72); --gx-panel-2: rgba(var(--panel2-rgb), .9);
+  --gx-line: rgba(var(--line-rgb), .08); --gx-line-2: rgba(var(--line-rgb), .13); --gx-line-3: rgba(var(--line-rgb), .24);
+  --gx-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ember: var(--acc); --ember-hi: var(--acc); --sig: var(--acc2); --cream: rgb(var(--txt-rgb)); --night: var(--bg);
+}
+html { background: var(--bg); }
+body.sy-home { background: radial-gradient(900px 620px at 64% 40%, var(--spot), transparent 70%), var(--bg) !important; }
+body.sy-home::before { display: none; }
+.sy-veil { display: none; }
+.nav.is-scrolled { background: rgba(var(--bg-rgb), .8) !important; border-bottom-color: var(--gx-line) !important; }
+.brand__word b { color: rgb(var(--txt-rgb)) !important; font-weight: 400; opacity: .55; }
+
+/* type: one family, two tones */
+.gx-h1.hero__t { font-family: var(--gx-sans); font-weight: 600; letter-spacing: -.045em; line-height: .98; font-size: clamp(40px, 4.7vw, 74px); font-variation-settings: normal; }
+.gx-h2 { font-family: var(--gx-sans); font-weight: 600; letter-spacing: -.04em; }
+.gx-end__t { font-family: var(--gx-sans); font-weight: 600; letter-spacing: -.05em; }
+.gx-hero em, .gx-h2 em, .gx-end__t em { font-family: inherit !important; font-weight: inherit; font-size: 1em !important; letter-spacing: inherit; color: var(--em); }
+.gx-sub, .gx-lead, .gx-card > p, .gx-tier li, .gx-faq .faq__list p { font-family: var(--gx-sans); }
+.gx-card h3, .gx-col h3, .gx-faq .faq__list summary, .gx-card--more a b { font-family: var(--gx-sans); font-weight: 600; letter-spacing: -.02em; }
+.gx-chip { background: rgba(var(--line-rgb), .04); }
+
+/* buttons + accents */
+.btn--ember, .btn--gold, .btn--green { background: var(--acc) !important; color: var(--acc-ink) !important; box-shadow: 0 10px 30px -16px rgba(var(--acc-rgb), .7) !important; }
+.btn--ember:hover, .btn--gold:hover, .btn--green:hover { background: var(--acc) !important; filter: brightness(1.08); }
+.btn--ghost { background: rgba(var(--line-rgb), .03) !important; color: rgb(var(--txt-rgb)) !important; box-shadow: inset 0 0 0 1px var(--gx-line-2) !important; }
+.gx-xr { box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .9) !important; }
+.gx-xr:focus-within { border-color: rgba(var(--acc-rgb), .7) !important; box-shadow: 0 0 0 4px rgba(var(--acc-rgb), .08) !important; }
+.gx-xr__k { background: rgba(var(--line-rgb), .07) !important; color: rgb(var(--txt-rgb)) !important; }
+.gx-feed__go { background: var(--acc) !important; color: var(--acc-ink) !important; }
+.gx-bar i { background: var(--acc2) !important; }
+.gx-card::after { background: radial-gradient(500px 220px at 100% 0%, rgba(var(--acc-rgb), .05), transparent 70%) !important; }
+.gx-card { background: rgba(var(--panel-rgb), .6) !important; }
+.gx-tier--on { border-color: rgba(var(--acc-rgb), .45) !important; background: linear-gradient(180deg, rgba(var(--acc-rgb), .07), rgba(var(--panel-rgb), .7)) !important; box-shadow: 0 30px 80px -50px rgba(var(--acc-rgb), .5) !important; }
+.gx-tier li::before { background: var(--acc2) !important; }
+.gx-end { background: radial-gradient(800px 400px at 50% 100%, var(--spot), transparent 70%), var(--bg) !important; }
+.gx-sec { background: transparent !important; }
+.gx-card .cool, .gx-card .ok { color: var(--acc2); } .gx-card .cool { color: var(--em); }
+.gx-av { filter: saturate(.55) brightness(.95); }
+.ca-label { background: rgba(var(--line-rgb), .07) !important; color: rgb(var(--txt-rgb)) !important; }
+.ca-soon, .ca-live { border-color: var(--gx-line-2) !important; background: rgba(var(--panel-rgb), .6) !important; }

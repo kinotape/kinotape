@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your agent · Kinotape</title>
+<meta name="description" content="Make and run your agent: an AI agent with its own wallet on Robinhood Chain. Rules, signed receipts, Launch X-ray, Watch, swap and a voice.">
+<meta property="og:title" content="Kinotape app · your agent">
+<meta property="og:description" content="An AI agent with its own wallet on Robinhood Chain: rules, receipts, X-ray, Watch, swap, voice.">
+<meta property="og:url" content="https://kinotape.xyz/app">
+<link rel="canonical" href="https://kinotape.xyz/app">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040807">
+<link rel="icon" href="/favicon.svg?v=kino1" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png?v=kino1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=kino1">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kinotape">
+<meta property="og:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=619ee7c11f">
+<link rel="stylesheet" href="/assets/css/synth.css?v=d477170f58">
+<script src="/config.js?v=e6b7141e26"></script>
+<script src="/assets/js/redirect.js?v=ad37d2ad32"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/app.css?v=7e3f7b77ae">
+<link rel="stylesheet" href="/assets/css/v-synth.css?v=6ac43eb34c">
+<link rel="stylesheet" href="/assets/css/v-ask.css?v=acf2ce7730">
+<link rel="stylesheet" href="/assets/css/v-xray.css?v=a949227154">
+<link rel="stylesheet" href="/assets/css/v-app.css?v=a97fbb1996">
+<link rel="stylesheet" href="/assets/css/v-auto.css?v=2ab45bdde8">
+</head>
+<body class="bx" data-view="synth">
+<a class="bx-skip" href="#main">Skip to content</a>
+<div class="bx-bg" aria-hidden="true"><i class="bx-bg__glow"></i><i class="bx-bg__grid"></i><i class="bx-bg__ember"></i></div>
+
+<header class="bx-top">
+  <div class="bx-top__in">
+    <a class="bx-brand" href="/" aria-label="Kinotape home"><img src="/assets/img/mark.svg?v=367dee027e" width="28" height="28" alt=""><span>Kino<b>tape</b></span></a>
+    <span class="bx-paper" title="Robinhood Chain, chain id 4663"><i></i>Robinhood Chain</span>
+    <nav class="bx-nav" aria-label="App">
+      <a href="#synth" data-nav="synth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v3a7 7 0 0 0 14 0v-3a7 7 0 0 0-7-7z"/><path d="M5 11h14"/></svg><span>Agent</span></a>
+      <a href="#ask" data-nav="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Ask</span></a>
+      <a href="#xray" data-nav="xray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 13l2-3 2 2 2-4"/></svg><span>X-ray</span></a>
+      <a href="#auto" data-nav="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/><path d="M4 4l3 3M20 4l-3 3"/></svg><span>Autopilot</span></a>
+      <a href="#watch" data-nav="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Watch</span></a>
+      <a href="#swap" data-nav="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><span>Swap</span></a>
+      <a href="#account" data-nav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18M7 15h4"/></svg><span>Pass</span></a>
+    </nav>
+    <div class="bx-top__r">
+            <a class="bx-toplink bx-social" href="#" data-link="x" aria-label="Kinotape on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a class="bx-toplink bx-social" href="#" data-link="telegram" aria-label="Kinotape on Telegram" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a><a class="bx-toplink bx-social" href="#" data-link="github" aria-label="Kinotape source code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+            <a class="bx-toplink" href="/verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Verify</span></a>
+      <button class="bx-btn bx-btn--ember bx-btn--sm" type="button" data-connect>Connect wallet</button>
+      <div class="bx-acct" data-acct hidden>
+        <a class="bx-acct__chip" href="#account" title="Your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="22" height="22"><span><b class="mono" data-short></b><small data-acct-sub>Connected</small></span></a>
+        <button class="bx-btn bx-btn--out bx-btn--sm" type="button" data-logout aria-label="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span>Logout</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="bx-main" id="main">
+  <div class="bx-banner" data-wrongnet hidden><span><b>Wrong network.</b> Your wallet is on another chain. Funding your agent, swaps and the holder pass use Robinhood Chain (chain id 4663).</span><button class="bx-btn bx-btn--ember bx-btn--sm" type="button" data-switch>Switch network</button></div>
+  <div class="bx-banner bx-banner--soft" data-noprov hidden><span><b>Wallet not attached.</b> We remember your address, but this browser's wallet is locked or not sharing it. Reconnect to sign or swap.</span><button class="bx-btn bx-btn--sm bx-btn--light" type="button" data-reconnect>Reconnect</button></div>
+  <div class="bx-banner bx-banner--example" data-example hidden><span><b>EXAMPLE data.</b> The Kinotape engine is not reachable from this preview, so answers that need it show example data.</span></div>
+
+  <section class="bx-view" id="v-synth" data-v="synth" aria-label="Your agent" hidden></section>
+  <section class="bx-view" id="v-ask" data-v="ask" aria-label="Ask your agent" hidden></section>
+  <section class="bx-view" id="v-xray" data-v="xray" aria-label="Launch X-ray" hidden></section>
+  <section class="bx-view" id="v-auto" data-v="auto" aria-label="Autopilot" hidden></section>
+  <section class="bx-view" id="v-watch" data-v="watch" aria-label="Watch" hidden></section>
+  <section class="bx-view" id="v-swap" data-v="swap" aria-label="Swap" hidden></section>
+  <section class="bx-view" id="v-account" data-v="account" aria-label="Holder pass" hidden></section>
+</main>
+
+<nav class="bx-dock" aria-label="App sections">
+  <a href="#synth" data-nav="synth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v3a7 7 0 0 0 14 0v-3a7 7 0 0 0-7-7z"/><path d="M5 11h14"/></svg><span>Agent</span></a>
+  <a href="#ask" data-nav="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Ask</span></a>
+  <a href="#xray" data-nav="xray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 13l2-3 2 2 2-4"/></svg><span>X-ray</span></a>
+  <a href="#watch" data-nav="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Watch</span></a>
+  <a href="#swap" data-nav="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><span>Swap</span></a>
+  <a href="#account" data-nav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18M7 15h4"/></svg><span>Pass</span></a>
+</nav>
+
+<!-- @footer -->
+<footer class="footer sy-foot">
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">Kino<b>tape</b></span></a>
+        <p>An agent with alpha on Robinhood Chain: its own wallet, born and kept in your browser, rules you set, a signed receipt for everything it does.</p>
+        <span class="footer__status"><span class="dot-live"></span><span data-foot-block>Reading Robinhood Chain</span></span>
+      </div>
+      <div class="footer__col"><h3>Agent</h3><a href="/app#synth">Make your agent</a><a href="/app#xray">Launch X-ray</a><a href="/radar">Launch Radar</a><a href="/proof">Proof</a><a href="/synths">Public agents</a><a href="/app#watch">Watch</a><a href="/app#ask">Ask your agent</a><a href="/app#swap">Swap</a><a href="/verify">Verify a receipt</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#log">Build log</a><a href="/docs#keys">Where the key lives</a><a href="/docs#receipts">Receipts</a><a href="/docs#xray">How X-ray reads a launch</a><a href="/docs#api">API</a><a href="/token">$KINO</a><a href="#" data-link="github">Source code</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">kinotape.xyz</a><a href="/stats">Live stats</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="github">GitHub</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Kinotape · provided as it is</span><span>Robinhood Chain · chain id 4663 · times in UTC</span></div>
+    <p class="footer__credit">Sky, grain and film strip are drawn in code. Fonts: Anton, Bricolage Grotesque, Instrument Serif, Geist (OFL).</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">KINOTAPE</div>
+  </div>
+</footer>
+<!-- @/footer -->
+
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=710b5735a0" defer></script>
+<!-- @/scripts -->
+<script src="/assets/data/stocks.js?v=cf9e10dc22" defer></script>
+<script src="/vendor/noble.js?v=40c140273d" defer></script>
+<script src="/assets/js/app-util.js?v=03f3c6a070" defer></script>
+<script src="/assets/js/wallet.js?v=264c000b4c" defer></script>
+<script src="/assets/js/auth.js?v=38a030721c" defer></script>
+<script src="/assets/js/app-chain.js?v=e70890383f" defer></script>
+<script src="/assets/js/app-chart.js?v=713aaefec9" defer></script>
+<script src="/assets/js/share.js?v=51bc5bf9b5" defer></script>
+<script src="/assets/js/lib/synth-key.js?v=8a6e019c8d" defer></script>
+<script src="/assets/js/lib/xray.js?v=0b20b7c9e5" defer></script>
+<script src="/assets/js/app-synth.js?v=9384a2b520" defer></script>
+<script src="/assets/js/app-ask.js?v=e43e40e24e" defer></script>
+<script src="/assets/js/app-xray.js?v=12ec9444cb" defer></script>
+<script src="/assets/js/app-watch.js?v=86b5ee9613" defer></script>
+<script src="/assets/js/app-auto.js?v=b3e35ac286" defer></script>
+<script src="/assets/js/app-swap.js?v=73d83b212e" defer></script>
+<script src="/assets/js/app-account.js?v=a9b1ccdaca" defer></script>
+<script src="/assets/js/app.js?v=32e9ddcacd" defer></script>
+</body>
+</html>

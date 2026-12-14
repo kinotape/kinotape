@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live stats · $KINO on the way to migration · Kinotape</title>
+<meta name="description" content="Live from Pons and the Robinhood Chain explorer: how far $KINO is on its bonding curve toward the 4.2 ETH migration, trades, holders, creator fees and burns. Every number links to its source.">
+<meta property="og:title" content="$KINO · live stats">
+<meta property="og:description" content="Curve progress toward migration, trades, holders, creator fees and burns, live from Pons and the explorer.">
+<meta property="og:url" content="https://kinotape.xyz/stats">
+<link rel="canonical" href="https://kinotape.xyz/stats">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040807">
+<link rel="icon" href="/favicon.svg?v=kino1" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png?v=kino1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=kino1">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kinotape">
+<meta property="og:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=619ee7c11f">
+<link rel="stylesheet" href="/assets/css/synth.css?v=d477170f58">
+<script src="/config.js?v=e6b7141e26"></script>
+<script src="/assets/js/redirect.js?v=ad37d2ad32"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/docs.css?v=15d209c5e4">
+<link rel="stylesheet" href="/assets/css/pages.css?v=a4d027eb87">
+</head>
+<body data-smooth class="sy-page page-token">
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<style>@media (min-width: 1080px) and (max-width: 1299px) { .nav__links { margin-left: 18px !important; } .nav__links a { padding: 0 8px; letter-spacing: .1em; white-space: nowrap; } }</style>
+<header class="nav" id="nav">
+  <nav class="wrap nav__bar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Kinotape home"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">Kino<b>tape</b></span></a>
+    <ul class="nav__links">
+      <li><a href="/#wallet">Agent</a></li>
+      <li><a href="/#xray">X-ray</a></li>
+      <li><a href="/radar">Radar</a></li>
+      <li><a href="/proof">Proof</a></li>
+      <li><a href="/synths">Agents</a></li>
+      <li><a href="/#receipts">Receipts</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/token">$KINO</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="icon-btn nav__social" href="#" data-link="x" aria-label="Kinotape on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="telegram" aria-label="Kinotape on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="github" aria-label="Kinotape source code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a class="btn btn--ember btn--nav" href="/app">Open app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="/">Home</a><a href="/#wallet">Your agent</a><a href="/#xray">Launch X-ray</a><a href="/radar">Launch Radar</a><a href="/proof">Proof</a><a href="/synths">Public agents</a><a href="/#receipts">Receipts</a><a href="/docs">Docs</a><a href="/token">$KINO</a><a href="/app">Open app</a>
+  <div class="menu__social"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="github">GitHub</a><a href="#" data-link="pons">Buy on Pons</a></div>
+</div>
+<!-- @/nav -->
+
+<main id="main">
+<section class="tk-hero" aria-labelledby="st-t">
+  <div class="wrap tk-hero__in">
+    <div class="tk-hero__copy">
+      <span class="label">$KINO · live</span>
+      <h1 id="st-t">On the way<br>to migration.</h1>
+      <p>Live from Pons and the Robinhood Chain explorer. When the curve has raised 4.2 ETH, Pons migrates the coin to a Uniswap v4 pool on Robinhood Chain. Every number below links to where it comes from.</p>
+      <div class="tk-hero__act">
+        <a class="btn btn--ember btn--lg btn--magnetic" href="#" data-link="pons">Buy on Pons<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="/token">Team wallets and burns</a>
+      </div>
+      <small></small>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tk-fact" style="margin-top:28px;padding:20px 22px">
+      <span>Bonding curve · <b data-st="stage" style="display:inline;font-size:inherit;color:inherit">loading…</b></span>
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:8px"><b data-st="pct" style="font-size:clamp(40px,8vw,72px);line-height:1;letter-spacing:-.04em">–</b><span data-st="raised" style="font-size:15px;text-transform:none;letter-spacing:0">– of 4.2 ETH raised</span></div>
+      <div style="position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:16px;overflow:hidden"><i data-st="bar" style="position:absolute;inset:0 auto 0 0;width:0%;border-radius:99px;background:linear-gradient(90deg,#2FD6A0,#FFB627,#FF4A1C);transition:width .8s ease"></i></div>
+      <span data-st="left" style="margin-top:10px;text-transform:none;letter-spacing:0;font-size:13px"></span>
+    </div>
+    <div class="tk-facts">
+      <div class="tk-fact"><span>Market cap</span><b data-st="mc">–</b></div>
+      <div class="tk-fact"><span>Price</span><b data-st="price">–</b></div>
+      <div class="tk-fact"><span>Trades</span><b data-st="trades">–</b></div>
+      <div class="tk-fact"><span>Holders</span><b data-st="holders">–</b></div>
+      <div class="tk-fact"><span>Volume</span><b data-st="vol">–</b></div>
+      <div class="tk-fact"><span>Creator fees earned</span><b data-st="fees">–</b></div>
+      <div class="tk-fact"><span>Creator tax</span><b data-st="tax">–</b></div>
+      <div class="tk-fact"><span>Burned so far</span><b data-st="burned">–</b></div>
+    </div>
+    <p class="wl-note" style="margin-top:18px"><span data-st="at">Reading Pons…</span> · Sources: <a data-st-src="pons" href="#">Pons launch data</a> · <a data-st-src="earnings" href="#">creator earnings</a> · <a data-st-src="holders" href="#">explorer holder count</a> · <a href="/api/pons/stats">this page as JSON</a></p>
+  </div>
+</section>
+
+<section class="section tk-wallets" aria-labelledby="st-how">
+  <div class="wrap">
+    <h2 class="h2" id="st-how">How migration works on Pons.</h2>
+    <p class="wl-lead">Every buy on the Pons bonding curve adds ETH to the curve. When the curve holds 4.2 ETH, Pons graduates the coin: its liquidity moves to a Uniswap v4 pool on Robinhood Chain and trading continues there. Nobody at Kinotape can speed this up or hold it back. The curve, the threshold and every trade are public on Pons.</p>
+    <ul class="wl-list">
+      <li><b>Creator fees</b> · Pons pays its creator tax on curve trades to the creator wallet listed on <a href="/token">/token</a>.</li>
+      <li><b>Burns</b> · Every burn is listed on <a href="/token">/token</a> with its transaction.</li>
+      <li><b>What the coin unlocks</b> · More daily questions to your agent and more watch slots: <a href="/token#pass">holder pass</a>.</li>
+    </ul>
+    <p class="wl-note">An agent with alpha on Robinhood Chain.</p>
+  </div>
+</section>
+</main>
+
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="oBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0FFF8"/><stop offset=".25" stop-color="#93B0A5"/><stop offset=".5" stop-color="#213A2F"/><stop offset=".75" stop-color="#CFE6DC"/><stop offset="1" stop-color="#557468"/></linearGradient>
+    <linearGradient id="oSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#213A2F"/><stop offset="1" stop-color="#031416"/></linearGradient>
+    <linearGradient id="oFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18291F"/><stop offset=".45" stop-color="#09110E"/><stop offset="1" stop-color="#040706"/></linearGradient>
+    <linearGradient id="oCore" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2FD6A0"/><stop offset=".5" stop-color="#FFB627"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient>
+    <linearGradient id="oRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0FFF8" stop-opacity=".9"/><stop offset=".5" stop-color="#F0FFF8" stop-opacity="0"/></linearGradient>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    
+  </defs>
+  <!-- the Kinotape K: black mirror face, chrome rim, the light bar up the arm (still stand-in for the 3D emblem) -->
+  <symbol id="omark" viewBox="0 0 100 100">
+    <path d="M15.6 10.0 L35.6 10.0 L35.6 42.0 L58.8 10.0 L83.6 10.0 L56.4 47.6 L84.4 90.0 L59.6 90.0 L35.6 53.6 L35.6 90.0 L15.6 90.0Z" fill="url(#oSide)" transform="translate(-2.5 2.5)"/>
+    <path d="M15.6 10.0 L35.6 10.0 L35.6 42.0 L58.8 10.0 L83.6 10.0 L56.4 47.6 L84.4 90.0 L59.6 90.0 L35.6 53.6 L35.6 90.0 L15.6 90.0Z" fill="url(#oFace)" stroke="url(#oBronze)" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="44.2" y="23.9" width="28.8" height="7.2" rx="3.6" transform="rotate(-54.1 58.6 27.5)" fill="url(#oCore)" filter="url(#oGlow)" opacity=".9"/>
+    <rect x="44.2" y="23.9" width="28.8" height="7.2" rx="3.6" transform="rotate(-54.1 58.6 27.5)" fill="url(#oCore)"/>
+  </symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+<!-- @footer -->
+<footer class="footer sy-foot">
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">Kino<b>tape</b></span></a>
+        <p>An agent with alpha on Robinhood Chain: its own wallet, born and kept in your browser, rules you set, a signed receipt for everything it does.</p>
+        <span class="footer__status"><span class="dot-live"></span><span data-foot-block>Reading Robinhood Chain</span></span>
+      </div>
+      <div class="footer__col"><h3>Agent</h3><a href="/app#synth">Make your agent</a><a href="/app#xray">Launch X-ray</a><a href="/radar">Launch Radar</a><a href="/proof">Proof</a><a href="/synths">Public agents</a><a href="/app#watch">Watch</a><a href="/app#ask">Ask your agent</a><a href="/app#swap">Swap</a><a href="/verify">Verify a receipt</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#log">Build log</a><a href="/docs#keys">Where the key lives</a><a href="/docs#receipts">Receipts</a><a href="/docs#xray">How X-ray reads a launch</a><a href="/docs#api">API</a><a href="/token">$KINO</a><a href="#" data-link="github">Source code</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">kinotape.xyz</a><a href="/stats">Live stats</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="github">GitHub</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Kinotape · provided as it is</span><span>Robinhood Chain · chain id 4663 · times in UTC</span></div>
+    <p class="footer__credit">Sky, grain and film strip are drawn in code. Fonts: Anton, Bricolage Grotesque, Instrument Serif, Geist (OFL).</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">KINOTAPE</div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=710b5735a0" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/render.js?v=99df4f90af" defer></script>
+<script src="/assets/js/docs.js?v=c518a9fbcd" defer></script>
+<script type="module" src="/assets/js/stats-page.js?v=26fc461776"></script>
+</body>
+</html>

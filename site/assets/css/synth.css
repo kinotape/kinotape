@@ -1,0 +1,100 @@
+@font-face { font-family: 'Giga Sans'; src: url('/assets/fonts/bricolage-var.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Giga Serif'; src: url('/assets/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+/* KINOTAPE look ("signal on ink"), loaded last on every page.
+   Deep ink with a cool blue cast, silk-white text, signal lime as the one action colour, a cool blue for highlights and rims.
+   Geist for text and titles, Departure Mono (pixel, OFL) for the accent words and the terminal, Geist Mono for labels.
+   Square panels with a hairline and small corner ticks, flat rectangular buttons, a faint pixel grid behind every page. */
+@font-face { font-family: 'Departure Mono'; src: url('/assets/fonts/departure-mono.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root {
+  --night: #0A0A0B; --night-2: #111214; --night-3: #16181A; --night-4: #1C1F21; --night-5: #26292B;
+  --ember: #FF5B1F; --ember-hi: #FF8F62; --ember-deep: #E2440E; --ember-ink: #0A0A0B;
+  --amber: #F2C59A; --amber-hi: #F7DCC0; --amber-deep: #D9A273;
+  --cream: #F2ECDD; --muted-c: #8F897D; --up-c: #34F5A6; --down-c: #FF5470;
+  --line: rgba(120,255,200, .09); --line-2: rgba(120,255,200, .15); --line-3: rgba(120,255,200, .26);
+  --glass: rgba(10,10,11, .84); --glass-2: rgba(10, 14, 24, .9);
+  --on: var(--cream); --on-2: rgba(242,236,221, .74); --on-3: #8F897D;
+  --paper: #F2ECDD; --paper-2: #E3DCCB; --mist-2: #D4CCBA; --ink: #111214; --ink-3: #5E5A52; --gold-ink: #F2C59A; --violet-ink: #F2C59A;
+  --gold: var(--ember); --gold-glow: var(--ember-hi); --gold-deep: var(--ember-deep);
+  --sig: #FF5B1F; --cool: #F2C59A; --pix: 'Geist Mono', ui-monospace, monospace;
+  --display: 'Giga Sans', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-sm: 2px; --r-md: 3px; --r-lg: 4px; --r-xl: 6px; --r-2xl: 8px;
+  --ember-grad: #FF5B1F; --gold-grad: #FF5B1F; --hl-grad: none;
+}
+html, body { background: var(--night); }
+::selection { background: var(--sig); color: var(--night); }
+:focus-visible { outline-color: var(--sig); border-radius: 2px; }
+body { font-feature-settings: 'ss01' 1, 'cv11' 1; }
+
+/* the pixel field behind every page: a faint grid + a cool glow from the upper right */
+.sky, .bx-bg { background: radial-gradient(80% 60% at 82% 0%, rgba(242,197,154, .09), transparent 62%), radial-gradient(60% 50% at 0% 100%, rgba(255,91,31, .045), transparent 65%), var(--night) !important; }
+.sky::after, .bx-bg::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(120,255,200, .16) 1px, transparent 1.2px); background-size: 24px 24px; opacity: .35; -webkit-mask-image: radial-gradient(90% 80% at 60% 30%, #000, transparent 78%); mask-image: radial-gradient(90% 80% at 60% 30%, #000, transparent 78%); }
+.sky canvas, .sky__grid, .bx-bg__ember { display: none !important; }
+
+/* type */
+h1, h2, h3, .h2 { font-family: var(--display); letter-spacing: -.035em; }
+.h2 { font-weight: 600; line-height: 1.02; font-size: clamp(36px, 5.4vw, 64px); }
+.h2 em, .pix { font-family: var(--pix); font-style: normal; font-weight: 400; letter-spacing: -.02em; color: var(--sig); text-shadow: 0 0 24px rgba(255,91,31, .35); }
+.eyebrow, .pill-mono, .label { font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+
+/* brand: the pixel mark + the name */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand__mark { width: 28px; height: 28px; display: block; background: url('/assets/img/mark.svg') center / contain no-repeat; }
+.brand__word { font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -.03em; color: var(--cream); }
+.brand__word b { font-family: var(--pix); font-weight: 400; color: var(--sig); letter-spacing: 0; }
+
+/* buttons: flat, square, mono caps */
+.btn { border-radius: 2px !important; font-family: var(--mono) !important; font-size: 12.5px !important; letter-spacing: .14em !important; text-transform: uppercase; font-weight: 600 !important; }
+.btn--ember, .bx-btn--ember { background: var(--sig) !important; color: var(--night) !important; border-color: var(--sig) !important; box-shadow: 0 0 0 1px rgba(255,91,31, .3), 0 10px 40px -12px rgba(255,91,31, .55) !important; }
+.btn--ember:hover, .bx-btn--ember:hover { background: var(--ember-hi) !important; }
+.btn--ghost, .bx-btn--out { background: transparent !important; color: var(--cream) !important; border: 1px solid var(--line-3) !important; box-shadow: none !important; }
+.btn--ghost:hover, .bx-btn--out:hover { border-color: var(--cream) !important; }
+.bx-btn { border-radius: 2px !important; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+
+/* panels with corner ticks */
+.tick { position: relative; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(14, 20, 34, .72), rgba(6,12,10, .82)); }
+.tick::before, .tick::after { content: ''; position: absolute; width: 10px; height: 10px; border-color: var(--sig); border-style: solid; opacity: .8; pointer-events: none; }
+.tick::before { left: -1px; top: -1px; border-width: 1px 0 0 1px; }
+.tick::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+.card, .panel, .bx-card { border-radius: 3px !important; }
+
+/* terminal lines */
+.term { font-family: var(--pix); font-size: 13px; line-height: 1.7; color: var(--on-2); }
+.term .ok { color: var(--sig); } .term .warn { color: #FFD15C; } .term .bad { color: var(--down-c); } .term .dim { color: var(--on-3); } .term .cool { color: var(--cool); }
+.caret { display: inline-block; width: .6em; height: 1.05em; background: var(--sig); vertical-align: -2px; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* pills */
+.pill { border-radius: 2px !important; font-family: var(--mono); letter-spacing: .08em; }
+.pill--example { background: rgba(255, 209, 92, .12) !important; color: #FFD15C !important; border-color: rgba(255, 209, 92, .35) !important; }
+.dot-live { background: var(--sig) !important; box-shadow: 0 0 0 0 rgba(255,91,31, .6); animation: livepulse 2s infinite; }
+@keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(255,91,31, .55); } 70% { box-shadow: 0 0 0 8px rgba(255,91,31, 0); } 100% { box-shadow: 0 0 0 0 rgba(255,91,31, 0); } }
+
+/* the CA block (home hero only) */
+.ca { border-radius: 2px !important; }
+.ca-addr { font-family: var(--mono) !important; }
+
+/* nav */
+.nav { background: transparent; }
+.nav.is-scrolled { background: rgba(10,10,11, .78); border-bottom: 1px solid var(--line); }
+.nav__links a { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.nav__links a[aria-current='page'], .nav__links a:hover { color: var(--sig); }
+
+@media (prefers-reduced-motion: reduce) { .dot-live, .caret { animation: none; } }
+@media (max-width: 460px) {
+  .nav__bar { gap: 8px; }
+  .brand { min-width: 0; flex: 0 1 auto; }
+  .brand__word { font-size: 16px; letter-spacing: -.03em; }
+  .nav__actions { gap: 6px; flex: none; }
+  .btn--nav { padding: 0 11px !important; font-size: 10.5px !important; letter-spacing: .08em !important; --bh: 38px; }
+  .btn--nav svg { display: none; }
+}
+
+/* Kinotape accent words: Instrument Serif italic in alpha gold (home, token, docs…) */
+em.pix, .pix { font-family: 'Giga Serif', Georgia, serif !important; font-style: normal !important; font-weight: 400 !important; letter-spacing: -.01em !important; color: #F2C59A !important; text-shadow: none !important; text-transform: none !important; }
+
+.ap-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 0 0 14px; }
+.ap-presets .bx-lbl { width: 100%; }
+.ap-preset { flex: 1 1 140px; text-align: left; border: 1px solid rgba(242,236,221,.3); background: rgba(255,255,255,.03); color: inherit; padding: 9px 11px; cursor: pointer; border-radius: 8px; }
+.ap-preset:hover { border-color: #FF5B1F; }
+.ap-preset b { display: block; font-size: 14px; }
+.ap-preset small { display: block; opacity: .65; font-size: 11.5px; margin-top: 2px; }
