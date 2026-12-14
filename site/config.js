@@ -8,7 +8,7 @@ window.KINOTAPE = {
   name: 'Kinotape',
   ticker: 'KINO',
   website: 'https://kinotape.xyz',
-  redirectToDomain: false,  // set true once kinotape.xyz serves
+  redirectToDomain: true,   // kinotape.xyz serves (14 Dec 2026): *.pages.dev visitors go to kinotape.xyz
   chain: 'Robinhood Chain',
   chainId: 4663,
   launchpad: 'Pons',

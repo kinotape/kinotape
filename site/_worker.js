@@ -1118,9 +1118,9 @@ async function kinoSmart() {
 }
 async function kinoArt(c, ctx) {
   const key = new Request('https://kinotape.xyz/__art/' + c), hit = await caches.default.match(key).catch(() => null); if (hit) return hit;
-  for (const g of ['https://ipfs.io/ipfs/', 'https://gateway.pinata.cloud/ipfs/', 'https://dweb.link/ipfs/']) {
+  for (const u of [`https://ipfs.filebase.io/ipfs/${c}`, `https://${c}.ipfs.4everland.io/`, `https://gateway.pinata.cloud/ipfs/${c}`, `https://ipfs.io/ipfs/${c}`]) {
     try {
-      const r = await fetch(g + c, { signal: AbortSignal.timeout(9000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; KinotapeBot/1.0)' } }), ct = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      const r = await fetch(u, { signal: AbortSignal.timeout(6000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; KinotapeBot/1.0)' } }), ct = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
       if (!r.ok || !/^image\/(png|jpeg|gif|webp|avif)$/.test(ct)) continue;
       const b = await r.arrayBuffer(); if (b.byteLength > 5e6) break;
       const res = new Response(b, { headers: { 'content-type': ct, 'cache-control': 'public, max-age=604800, immutable', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" } });

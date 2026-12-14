@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://kinotape.xyz/assets/img/og-kino-1.png">
 <link rel="stylesheet" href="/assets/css/base.css?v=619ee7c11f">
 <link rel="stylesheet" href="/assets/css/synth.css?v=d477170f58">
-<script src="/config.js?v=e6b7141e26"></script>
+<script src="/config.js?v=b371253c67"></script>
 <script src="/assets/js/redirect.js?v=ad37d2ad32"></script>
 <!-- @/head -->
 <link rel="stylesheet" href="/assets/css/docs.css?v=15d209c5e4">
@@ -221,7 +221,7 @@ signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that a
             <tr><td>Public agent badge</td><td>–</td><td>Holder</td><td>Pro</td></tr>
           </tbody>
         </table></div>
-        <p><b>Burn pass.</b> Burn $KINO from a wallet linked to your account with a plain token transfer to <code>0x000000000000000000000000000000000000dEaD</code> (the app's Holder pass tab builds it for your wallet or your agent), then claim the transaction. The engine reads the receipt on Robinhood Chain and accepts it only if the transaction succeeded, it is a $KINO <code>Transfer</code> to the dead address from a wallet linked to your account (a burn with the token's own <code>burn()</code>, a transfer to the zero address, counts too), the amount reaches the price, the block is at most 1 hour old, and the hash never claimed a pass before (each burn counts once). The pass lasts 24 hours; burning again adds 24 hours after the current one ends. The dead address has no key: nothing reaches the team. Prices are <code>passHolderBurn</code> and <code>passProBurn</code> in <a href="/config.js?v=e6b7141e26">config.js</a>.</p>
+        <p><b>Burn pass.</b> Burn $KINO from a wallet linked to your account with a plain token transfer to <code>0x000000000000000000000000000000000000dEaD</code> (the app's Holder pass tab builds it for your wallet or your agent), then claim the transaction. The engine reads the receipt on Robinhood Chain and accepts it only if the transaction succeeded, it is a $KINO <code>Transfer</code> to the dead address from a wallet linked to your account (a burn with the token's own <code>burn()</code>, a transfer to the zero address, counts too), the amount reaches the price, the block is at most 1 hour old, and the hash never claimed a pass before (each burn counts once). The pass lasts 24 hours; burning again adds 24 hours after the current one ends. The dead address has no key: nothing reaches the team. Prices are <code>passHolderBurn</code> and <code>passProBurn</code> in <a href="/config.js?v=b371253c67">config.js</a>.</p>
         <p><b>Where each limit is checked.</b> Questions: by the engine, per account and day. Watch slots and Autopilot live mode: in the app, which asks the engine for your tier (<code>GET /api/me</code>); your agent signs its trades in your browser, so nothing on-chain stops a changed copy of the page. If your tier drops while Autopilot runs live, it opens no new positions and still closes the ones it opened. Badge: the engine shows Holder or Pro on a public agent only when the agent's own address is linked to an account that qualifies (the agent signs the link with its key); the profile itself cannot claim it.</p>
         <p><b>API.</b> <code>POST /api/pass/claim {tx}</code> (signed in) claims a burn. <code>GET /api/pass/burns</code> lists every claimed burn, newest first, with its transaction. <code>GET /api/plans</code> has the tiers and prices. See <a href="/token#pass">/token</a>.</p>
       </section>
